@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monica: Naira Within 60 Seconds</title>
+<meta name="description" content="Spend a few seconds waiting on naira. #Monica50MChallenge">
+<meta name="theme-color" content="#43983d">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#43983d;--lime:#b4e44a;--deep:#134a1e;--ink:#fff;--mute:rgba(255,255,255,.72);--cink:#14301b;--cmute:rgba(20,48,27,.62);--line:rgba(255,255,255,.28);--cline:rgba(20,48,27,.16);--beat:.5s;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;color:var(--ink);font:17px/1.5 var(--sans);background:var(--bg);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:var(--logo) center/min(95vw,34rem) no-repeat;opacity:.16;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);pointer-events:none}
+body.cut main{filter:brightness(.55)}
+main{display:none;position:relative;max-width:30rem;margin:0 auto;min-height:100%;padding:1rem 1.2rem 2rem;flex-direction:column;gap:1rem;transition:filter .5s}
+main.on{display:flex}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--mute)}
+.sw{display:flex;gap:.4rem}
+.snd,.pill{border:1px solid var(--line);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:.45rem .85rem;font-size:.85rem}
+.btn{border:0;border-radius:14px;background:var(--lime);color:var(--deep);font-weight:800;padding:1rem 1.2rem;width:100%;min-height:3.4rem}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+h1{font:400 clamp(2.2rem,11vw,3.4rem)/1.05 var(--serif);margin:0;letter-spacing:-.02em}
+.serif{font-family:var(--serif);font-size:1.15rem;margin:0}
+.fine{font-size:.8rem;color:var(--mute);margin:0;line-height:1.5}
+.clock{position:relative;width:min(54vw,220px);aspect-ratio:1;margin:0 auto}
+.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock circle{fill:none;stroke-width:6}.trk{stroke:var(--line)}.prg{stroke:var(--lime);stroke-linecap:round}
+.num{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(4rem,19vw,6rem) var(--serif);font-variant-numeric:tabular-nums;animation:beat var(--beat) ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.045)}}
+.pill{align-self:center;display:flex;gap:.5rem;align-items:center}
+.pill i{width:.7rem;height:.7rem;border-radius:50%;border:2px solid var(--lime);border-top-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.feed{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:6rem}
+.feed p{margin:0;font:1.25rem/1.4 var(--serif);min-height:4.2em;color:var(--lime)}
+.pop{position:fixed;inset:0;pointer-events:none;z-index:5;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.card{pointer-events:auto;background:#fff;color:var(--cink);border:1px solid var(--cline);box-shadow:0 14px 40px rgba(0,0,0,.3);width:min(28rem,calc(100% - 1.6rem));margin:0 auto;border-radius:20px;padding:1rem 1.1rem}
+.card .who{font-weight:700}.card .body{color:var(--cmute);margin:.2rem 0 .8rem}
+.opts{display:flex;gap:.6rem}
+.opts button{flex:1;padding:.85rem;border-radius:14px;border:1px solid var(--cline);background:#eefad0;color:var(--cink);min-height:3rem}
+.win{height:4px;background:var(--cline);border-radius:4px;margin-top:.8rem;overflow:hidden}.win i{display:block;height:100%;width:100%;background:var(--bg)}
+.toast .card,.cut .card{position:absolute;top:calc(env(safe-area-inset-top,0px) + .6rem);left:0;right:0;animation:dn .35s cubic-bezier(.2,1.3,.4,1)}
+.sheet .card{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + .6rem);left:0;right:0;animation:up .35s cubic-bezier(.2,1.2,.4,1)}
+.call{background:rgba(8,40,18,.95);display:flex;align-items:center;justify-content:center;pointer-events:auto}
+.call .card{text-align:center;background:none;border:0;box-shadow:none;color:#fff}.call .body{color:rgba(255,255,255,.7)}
+.av{width:6.5rem;height:6.5rem;margin:0 auto 1rem;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:700 2.6rem var(--serif);animation:ring 1.1s ease-in-out infinite}
+.call .who{font-size:1.8rem}.call .opts button{color:#fff;border:0}.call .opts button:first-child{background:#2e9b5b}.call .opts button:last-child{background:#b63a3a}.call .win{display:none}
+.out .card{opacity:0;transform:translateY(-10px);transition:.25s}
+@keyframes dn{from{transform:translateY(-30px);opacity:0}}@keyframes up{from{transform:translateY(30px);opacity:0}}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(180,228,74,.6)}50%{box-shadow:0 0 0 22px rgba(180,228,74,0)}}
+.alert{background:#fff;color:var(--cink);border-radius:18px;padding:.9rem 1.1rem;box-shadow:0 14px 40px rgba(0,0,0,.3);animation:dn .7s cubic-bezier(.2,.9,.25,1) both}
+.alert .row{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.1em;color:var(--cmute)}
+.alert b{display:block;font:400 1.9rem var(--serif);margin-top:.3rem}
+.mon{background:#000;color:#fff;border-radius:26px;padding:1rem;border:1px solid rgba(255,255,255,.2);box-shadow:0 20px 50px rgba(0,0,0,.35);animation:up .8s .5s cubic-bezier(.2,.9,.25,1) both}
+.mh{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}.mh i{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:700 1rem var(--sans);font-style:normal}
+.mh b{color:#44d36a}.mbal{background:var(--bg);border-radius:18px;padding:.9rem 1rem;font:700 1.9rem var(--sans);position:relative;overflow:hidden}
+.mbal small{display:block;font-size:.7rem;font-weight:400;opacity:.85}
+.mb{display:flex;gap:.5rem;margin-top:.6rem}.mb span{flex:1;text-align:center;padding:.5rem;border-radius:12px;background:#0fc13f;font:600 .85rem var(--sans)}.mb span+span{background:#fff;color:#000}
+.mt{margin:.9rem 0 .2rem;font-weight:700}
+.tx{display:flex;justify-content:space-between;gap:.6rem;padding:.55rem 0;font-size:.88rem;border-top:1px solid rgba(255,255,255,.12)}.tx small{display:block;color:rgba(255,255,255,.6)}.tx em{font-style:normal;text-align:right}
+.ok{color:#44d36a}
+.ph{background:#000;color:#fff;border-radius:28px;padding:1rem .9rem .9rem;border:1px solid rgba(255,255,255,.2);box-shadow:0 20px 50px rgba(0,0,0,.35);animation:up .8s .5s cubic-bezier(.2,.9,.25,1) both;font-family:var(--sans)}
+.hd{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem}.av2{width:2.6rem;height:2.6rem;border-radius:50%;background:conic-gradient(#e8742a,#1fa3a3,#e8c22a,#e8742a);display:grid;place-items:center;font-weight:800;color:#000}.hn{color:#1fd15a;font-weight:600;font-size:1.1rem}
+.bc{background:radial-gradient(circle at 20% 20%,#12b83f,#0a9a2e);border-radius:22px;padding:1rem}.ba{font-size:2.2rem;font-weight:800;line-height:1}.ba b{font-weight:800}
+.bb{display:flex;gap:.6rem;margin-top:1rem}.bb span{flex:1;text-align:center;padding:.8rem;border-radius:16px;background:#05c13c;font-weight:600}.bb .w{background:#fff;color:#000}
+.pbn{margin:.9rem 0;border-radius:16px;padding:1.1rem;background:linear-gradient(100deg,#0d6a2d,#f0b13c);font-weight:700;font-size:1.1rem}.pbn i{font-family:var(--serif);color:#e9ff7a}
+.rt{display:flex;justify-content:space-between;margin:.4rem 0}.rt span{color:#1fd15a}
+.tr{display:flex;align-items:center;gap:.7rem;padding:.7rem 0}.ic{width:2.6rem;height:2.6rem;border-radius:50%;background:#1d9a6c;display:grid;place-items:center;font:700 1.3rem var(--sans);font-style:normal;flex:none}
+.tl{flex:1}.tl small,.tv small{display:block;color:rgba(255,255,255,.6);font-size:.78rem}.tv{text-align:right}.tv .g{color:#1fd15a}
+.nv{display:flex;justify-content:space-around;align-items:center;margin-top:.6rem;padding:.7rem;border-radius:999px;background:#0b5a24}.nv .qr{width:3rem;height:3rem;margin-top:-1.8rem;border-radius:50%;background:#0a8a2f;border:3px solid #fff;display:grid;place-items:center}
+.late{opacity:0;transition:opacity 1s}.late.show{opacity:1}
+#end h2{font:400 2.4rem/1.05 var(--serif);margin:0}.sub{font:1.25rem var(--serif);color:var(--lime);margin:0}
+#end ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}#end li{font:1.02rem/1.4 var(--serif);padding-left:1.2rem;position:relative}
+#end li::before{content:"";position:absolute;left:0;top:.6em;width:.5rem;height:.5rem;border-radius:50%;background:var(--lime)}
+.meter{height:10px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden}.meter i{display:block;height:100%;background:var(--lime)}
+.ml{display:flex;justify-content:space-between}
+.punch{font:1.2rem/1.5 var(--serif);border-top:1px solid var(--line);padding-top:1rem;margin:0}
+.facts{background:#fff;color:var(--cink);border-radius:14px;padding:.9rem 1rem;font-size:.9rem}
+#cimg{width:100%;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+#lock.on{max-width:none;background:linear-gradient(#0f3a1c,#04130a);justify-content:center;align-items:center;text-align:center}
+.lt{font:300 5rem/1 var(--sans)}.ld{color:var(--mute);margin-bottom:2rem}
+.nt{width:min(26rem,100%);text-align:left;border:0;border-radius:18px;padding:.9rem 1rem;background:rgba(255,255,255,.92);color:var(--cink);animation:dn .6s cubic-bezier(.2,1.3,.4,1)}
+.nt b{display:block;margin:.1rem 0}.nr{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.1em;color:var(--cmute)}
+.rwc{font:400 6rem/1 var(--serif);text-align:center;font-variant-numeric:tabular-nums}
+#rwl{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}#rwl li{font:1rem/1.4 var(--serif);animation:up .3s both}
+.bub{background:#fff;color:var(--cink);border-radius:18px 18px 18px 4px;padding:1rem 1.1rem;font-size:1.15rem;animation:up .5s both}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px">This is an interactive story. Please turn on JavaScript.</p></noscript>
+
+<main id="intro" class="on">
+  <div class="top"><span class="eyebrow">A SHORT STORY</span><span class="sw"><button class="snd pg" type="button">Pidgin: off</button><button class="snd sn" type="button">Sound on</button></span></div>
+  <div style="flex:1"></div>
+  <h1 id="nm"></h1>
+  <p class="serif" id="i1"></p>
+  <p class="serif" id="i2"></p>
+  <button class="btn" id="go" type="button">Start the wait</button>
+  <p class="fine">Best on your phone, with sound. Answer before the bar runs out. Every play is different.</p>
+</main>
+
+<main id="tap">
+  <div class="top"><span class="eyebrow">MONICA</span></div>
+  <p class="serif" id="tp"></p>
+  <div class="ph">
+    <div class="hd"><div class="av2">P</div><div class="hn">@primehomeboy</div></div>
+    <div class="bc"><div class="ba">₦ <b id="tbal"></b></div><div class="bb"><span>Transfer</span><span class="w">Top up</span></div></div>
+    <div class="rt" style="margin-top:.9rem"><b>Recent transactions</b><span>See all</span></div>
+    <div class="tr"><i class="ic">₮</i><div class="tl"><b>USDT</b><small id="td1"></small></div><div class="tv"><b class="g" id="td2"></b><small id="td3"></small></div></div>
+  </div>
+  <div class="alert" style="animation:none"><div class="row"><span>WITHDRAW TO BANK</span><span>0% fees</span></div><b id="tw"></b><span class="fine" style="color:var(--cmute)">0% conversion fee · 0% bank withdrawal fee</span></div>
+  <button class="btn" id="wd" type="button">Withdraw to bank</button>
+</main>
+<main id="play">
+  <div class="top"><span class="eyebrow">NETWORK CONFIRMED</span><span class="sw"><button class="snd pg" type="button">Pidgin: off</button><button class="snd sn" type="button">Sound on</button></span></div>
+  <div class="clock"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="trk" cx="100" cy="100" r="88"/><circle class="prg" id="ring" cx="100" cy="100" r="88"/></svg><div class="num" id="num" role="timer">1</div></div><p class="fine" style="text-align:center;margin-top:-.4rem">seconds (it can take up to 60)</p>
+  <button class="pill" id="pill" type="button"><i></i><span>Monica: sending to bank. Tap to refresh.</span></button>
+  <div class="feed"><p id="res" aria-live="polite"></p></div>
+</main>
+
+<main id="land">
+  <div class="alert" role="status"><div class="row"><span>CREDIT ALERT</span><span>Just now</span></div><b id="lamt"></b><span class="fine" style="color:var(--cmute)">Received from Monica · fictional</span></div>
+  <div class="ph">
+    <div class="hd"><div class="av2">P</div><div class="hn">@primehomeboy</div></div>
+    <div class="bc"><div class="ba">₦ <b id="bal"></b></div><div class="bb"><span>Transfer</span><span class="w">Top up</span></div></div>
+    <div class="pbn">Stay connected with <i>Monica</i></div>
+    <div class="rt"><b>Recent transactions</b><span>See all</span></div>
+    <div class="tr"><i class="ic" style="background:#fff;color:#0a8a2f">↗</i><div class="tl"><b>Withdrawal to bank</b><small>To your bank account</small></div><div class="tv"><b id="w1"></b><small>Just now</small></div></div>
+    <div class="tr"><i class="ic">₮</i><div class="tl"><b>USDT</b><small id="d1"></small></div><div class="tv"><b class="g" id="d2"></b><small id="d3"></small></div></div>
+    <div class="nv"><span>⌂</span><span>☰</span><span class="qr">▣</span><span>▭</span><span>☻</span></div>
+  </div>
+  <p class="fine" id="rt"></p>
+  <p class="serif late" id="ll"></p>
+  <button class="btn late" id="see" type="button" style="pointer-events:none">See how you did</button>
+  <p class="fine">The names, amounts and this screen are fictional.</p>
+</main>
+
+<main id="lock">
+  <div class="lt" id="lt"></div><div class="ld" id="ld"></div>
+  <button class="nt" id="lk" type="button"><div class="nr"><span>MONICA</span><span>now</span></div><b>Credit alert</b><span id="lkt"></span></button>
+  <p class="fine" style="margin-top:1rem">Tap the notification</p>
+</main>
+<main id="rw">
+  <p class="fine" style="text-align:center">REWIND</p>
+  <div class="rwc" id="rwc"></div>
+  <ul id="rwl"></ul>
+  <p class="serif" id="rwn" hidden>At 0s the network had confirmed and the naira was already on its way. Nothing you did changed that.</p>
+  <button class="btn" id="rwb" type="button" hidden>Continue</button>
+</main>
+<main id="ft">
+  <p class="fine" style="text-align:center">A MESSAGE ARRIVES</p>
+  <div class="fine" id="fts" style="margin-top:2rem"></div>
+  <div class="bub" id="ftm"></div>
+  <div class="fine" id="ftt"></div>
+  <button class="btn" id="ftb" type="button" style="margin-top:1.5rem">See your result</button>
+</main>
+<main id="end">
+  <p class="fine">YOUR WAIT</p>
+  <h2 id="et"></h2><p class="sub" id="es"></p>
+  <div><div class="meter"><i id="mm"></i></div><div class="ml fine"><span>Panic</span><span>Calm</span></div></div>
+  <p class="serif" id="busy"></p>
+  <ul id="el"></ul>
+  <p class="punch" id="pu"></p>
+  <img id="cimg" alt="Your shareable card">
+  <button class="btn" id="sh" type="button">Share my card</button>
+  <div class="facts">Everything here is fictional. The feature is real: <b>Monica turns crypto into naira that lands in a Nigerian bank account within 60 seconds of network confirmation, with a 0% conversion fee and a 0% bank withdrawal fee.</b> You pay the blockchain network fee when you send.</div>
+  <button class="btn ghost" id="again" type="button">Play again</button>
+  <p class="fine" id="cr"></p>
+</main>
+<div class="pop" id="pop"></div>
+
+<script>
+(function(){
+/* ===== EDIT THESE ===== */
+var CFG={name:"Monica: Naira Within 60 Seconds",creator:"@primehomeboy",tag:"#Monica50MChallenge",win:6,times:[20,25,30,35,40,45,50,55,60]};
+/* ====================== */
+document.getElementById("nm").textContent=CFG.name;document.title=CFG.name;
+var LOGO="data:image/jpeg;base64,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";
+document.body.style.setProperty("--logo","url("+LOGO+")");
+var $=function(i){return document.getElementById(i)},all=function(s){return document.querySelectorAll(s)};
+var L=false;function t(s){var a=s.split("|");return L&&a[1]?a[1]:a[0]}
+function CL(w,ra,rb){return{k:"call",w:w,b:"Incoming call|E dey call",o:[["Pick up|Pick am",ra,"took the call from "+w,1],["Let it ring|Make am ring",rb,"let "+w+"’s call ring",0]]}}
+function TX(w,b,ra){return{k:"toast",w:w,b:b,o:[["Reply “almost”|Reply “almost”",ra,"told "+w+" “almost”",1],["Leave on read|Leave am",["Two ticks. Silence.|Two tick. Quiet.","Typing… then nothing.|Typing… then nothing.","The message just sits there, glowing.|The message just dey sit, dey shine."],"left "+w+" on read",0]]}}
+var CH=[
+{n:"Chidi",s:"school fees are due tonight|school fees dey due tonight",p:"School bursar",m:"Reminder: fees deadline 6 pm today.|Reminder: fees deadline na 6 pm today.",lo:150000,hi:420000,
+ c:CL("Dad",["“Is the fees paid?” “Soon, Daddy.” He grunts. A blessing.|“Fees don pay?” “Soon, Daddy.” He grunt. Na blessing.","He tells you about his own school days. For a full minute.|He tell you im school days. Full minute."],["Daddy never calls twice. That is how you know.|Daddy no dey call twice. Na so you go know.","The ringing stops. Your pulse does not.|Ringing stop. Your pulse no stop."]),
+ x:TX("Tobi (course mate)","Did you pay? The portal is slow oh.|You don pay? Portal slow oh.",["Tobi sends a prayer emoji. The whole class is praying.|Tobi send prayer emoji. Whole class dey pray.","He replies “same here”. Misery loves company.|He reply “same here”. Company dey sweet."])},
+{n:"Abigail",s:"rent is due tomorrow morning|rent dey due tomorrow morning",p:"Landlord",m:"Rent deadline is tomorrow, 9 am.|Rent deadline na tomorrow, 9 am.",lo:380000,hi:1150000,
+ c:CL("Ngozi (best friend)",["“Did the client pay?” “It’s sent. Waiting.” She screams anyway.|“Client don pay?” “E don send. I dey wait.” She scream anyway.","She tells you her own rent wahala. You feel less alone.|She tell you her own rent wahala. You no feel alone."],["She will text “call me” in about four seconds.|She go text “call me” soon soon.","It rings out. She will understand. Eventually.|E ring finish. She go understand. Later."]),
+ x:TX("Your client","Invoice received. Anything else on the project?|Invoice don land. Anything else for the project?",["“All good.” Professional. Slightly shaking.|“All good.” Professional. Small shaking.","The client replies with a thumbs up. Easy for them.|Client reply thumbs up. E easy for them."])},
+{n:"Precious",s:"hospital bill must be cleared today|hospital bill must clear today",p:"Hospital cashier",m:"Please clear the bill before discharge.|Abeg clear the bill before discharge.",lo:120000,hi:340000,
+ c:CL("Doctor",["“She is stable. We only need the bill cleared.” You breathe out.|“She stable. We only need bill clear.” You breathe out.","The doctor’s voice is calm. Yours is not.|Doctor voice calm. Yours no calm."],["You call back at once. Busy. Your heart drops.|You call back quick. Busy. Your heart drop.","A missed call from the doctor. Ten very long seconds.|Missed call from doctor. Ten long seconds."]),
+ x:TX("Aunty Bisi","How is Mama? Any update?|How Mama dey? Any update?",["“Stable.” You type it like a prayer.|“Stable.” You type am like prayer.","She sends ten prayer emojis. You will take them.|She send ten prayer emoji. You go take am."])},
+{n:"Daniel",s:"supplier is waiting for payment|supplier dey wait for payment",p:"Supplier",m:"Oga, I’m waiting. Truck leaves at 5.|Oga, I dey wait. Truck go leave 5.",lo:200000,hi:1350000,
+ c:CL("A customer",["“Tomorrow, I promise.” You say it with your whole chest.|“Tomorrow, I promise.” You talk am with full chest.","He haggles for a discount. In this economy.|He dey beg for discount. For this economy."],["Another customer. Another missed sale. Pure suffering.|Another customer. Another missed sale. Suffering.","It rings out. Business waits for no one.|E ring finish. Business no dey wait."]),
+ x:TX("Wife","Did the money enter?|Money don enter?",["“Almost.” She sends a long voice note anyway.|“Almost.” She send long voice note anyway.","She replies with a heart. Pressure shared.|She reply with heart. Pressure don share."])},
+{n:"Mary",s:"exam registration closes tonight|exam registration go close tonight",p:"Exam portal",m:"Registration closes at midnight.|Registration go close midnight.",lo:60000,hi:190000,
+ c:CL("Kemi (school friend)",["“Did you register?” “Not yet.” She laughs nervously.|“You don register?” “Not yet.” She laugh.","She says she missed it last year. Not helpful. Sweet though.|She talk say she miss am last year. No help. Sweet still."],["Kemi will text “where are you” in four seconds.|Kemi go text “where you dey” soon.","It rings out. The group chat hears about it later.|E ring finish. Group chat go hear later."]),
+ x:TX("Class rep","Portal closes at midnight, please pay early.|Portal go close midnight, abeg pay early.",["“Paying now.” Famous last words.|“I dey pay now.” Last words.","The class rep sends a clock emoji. Kind of rude.|Class rep send clock emoji. E rude small."])}];
+var POOL=[
+{k:"cut",w:"Light just went|Light don go",b:"The fan stops. The room goes dim.|Fan stop. Room dark small.",o:[["Start generator|Start generator",["It coughs, then hums. Your screen is the brightest thing.|E cough, then hum. Your screen na brightest.","It roars. The neighbours know you have fuel.|E roar. Neighbour know say you get fuel."],"started the generator",0],["Sit in the dark|Sit for dark",["Just the phone glow. Funny how quiet it gets.|Na only phone light. E quiet well well.","Your eyes adjust. So does your heartbeat.|Your eye adjust. Your heart too."],"sat in the dark",1]]},
+{k:"toast",w:"Unknown number|Strange number",b:"I have a faster rate. WhatsApp me now.|I get better rate. WhatsApp me now.",o:[["Block|Block",["Gone. Your chest loosens.|E don go. Your chest loose.","Blocked. You already have a way.|Block. You don get way."],"blocked a stranger",1],["Ignore|Ignore",["Unread. You hope it stays that way.|Unread. You hope e go stay so.","It waits. You do not.|E dey wait. You no dey."],"ignored a shortcut",1]]},
+{k:"sheet",w:"Your reflection|Your reflection",b:"It looks like someone with a deadline.|E resemble person wey get deadline.",o:[["Fix your collar|Fix your collar",["Better. Not good. Better.|Better small. Not good. Better.","You look ready for news. Any news.|You look ready for news. Any news."],"fixed your collar like it mattered",1],["Stare at the ceiling|Look ceiling",["The fan is still. You count the blades anyway. Four.|Fan don stop. You count blade. Four.","A small crack in the paint. You never noticed it.|Small crack for paint. You never see am before."],"counted the blades of a dead fan",1]]},
+{k:"toast",w:"__P__",b:"__M__",o:[["Check the clock|Check clock",["The clock is not what matters. The network is.|Clock no be the matter. Network be the matter.","Time moves normally. It feels rude.|Time dey move normal. E feel rude."],"checked the clock",0],["Close your eyes|Close your eye",["Ten seconds of dark. Your heartbeat slows.|Ten seconds dark. Your heart calm down.","Breathe in. Breathe out. Pretend you are fine.|Breathe in. Breathe out. Pretend say you dey fine."],"closed your eyes",1]]},
+];
+function OP(l,r,f,c){return[l,r,f,c]}
+function EV(k,w,b,a,c){return{k:k,w:w,b:b,o:[a,c]}}
+var GN={Chidi:"his",Abigail:"her",Precious:"her",Daniel:"his",Mary:"her"};
+var HK=[["Buy puff-puff|Buy puff-puff",["Warm, round, perfect. Best decision of the wait.|Warm, round, correct. Best decision.","It burns your tongue. You do not care.|E burn your tongue. You no care.","She adds one extra. Small blessings.|She add one extra. Small blessing."],"bought puff-puff with a clear conscience",1],["Wave her off|Wave her go",["You have a deadline. The puff-puff understands.|You get deadline. Puff-puff understand.","She moves on. Her voice fades down the street.|She go. Her voice fade for street."],"waved off the puff-puff",0]];
+CH[0].x=EV("toast","Tobi (course mate)","Did you pay? The portal is slow oh.|You don pay? Portal slow oh.",OP("Paying now|I dey pay now",["Tobi sends a prayer emoji. The whole class is praying.|Tobi send prayer emoji. Whole class dey pray.","He replies “same here”. Misery loves company.|He reply “same here”. Company dey sweet."],"told Tobi you were paying now",1),OP("Portal is slow for me too|Portal slow for me too",["“Can’t log in either.” Instant solidarity.|“I no fit login too.” Solidarity quick.","Tobi: “Let’s pray together.” The group chat agrees.|Tobi: “Make we pray together.” Group chat agree."],"commiserated with Tobi about the portal",0));
+CH[0].y=EV("sheet","A hawker at the hostel gate|Hawker dey hostel gate","“Puff-puff, fresh! Pure water, cold!”|“Puff-puff hot! Pure water cold!”",HK[0],HK[1]);
+CH[1].x=EV("toast","Your client","Invoice received. Anything else on the project?|Invoice don land. Anything else for the project?",OP("Nothing else, thanks|Nothing else, thanks",["“Great working with you.” Warm. Far from your landlord.|“Great to work with you.” Warm. Far from your landlord.","The client sends a thumbs up. Easy for them.|Client send thumbs up. E easy for them."],"told the client nothing else was needed",1),OP("Send the next brief|Send next brief",["You say yes to more work before the first payment lands. Brave.|You talk yes to more work before first payment land. Brave.","The client is delighted. Your landlord is not in this chat.|Client happy. Your landlord no dey this chat."],"asked the client for more work",0));
+CH[1].y=EV("toast","Neighbour","Abeg, you get change for ₦1000?|Abeg, you get change for ₦1000?",OP("Check your pocket|Check pocket",["Two crumpled notes. You are a hero today.|Two rumpled note. You be hero today.","You find ₦200 and a sachet of sugar. Fair.|You see ₦200 and sugar. E fair."],"gave a neighbour change",1),OP("Pretend not home|Pretend say you no dey",["Footsteps fade. You hold your breath anyway.|Foot step fade. You hold breath still.","Knock, knock. Silence. You win.|Knock, knock. Quiet. You win."],"pretended not to be home",0));
+CH[2].x=EV("toast","Aunty Bisi","How is Mama? Any update?|How Mama dey? Any update?",OP("She’s stable|She dey stable",["“Stable.” You type it like a prayer.|“Stable.” You type am like prayer.","Aunty replies with ten prayer emojis. You take them.|Aunty reply with ten prayer emoji. You take am."],"told Aunty Bisi Mama was stable",1),OP("She’s holding on|She dey hold on",["“Holding on.” You hope the bill clears in time.|“Holding on.” You hope bill go clear for time.","Aunty says she is on her way with soup. Small mercy.|Aunty talk say she dey come with soup. Small mercy."],"told Aunty Bisi Mama was holding on",1));
+CH[2].y=EV("sheet","Nurse","Madam, please sign the admission form.|Madam, abeg sign the admission form.",OP("Sign it|Sign am",["Your hand shakes. The signature looks like a stranger’s.|Your hand dey shake. Signature resemble stranger own.","Done. One less thing between your mother and home.|Done. One less thing between your mother and house."],"signed the admission form",1),OP("Read it first|Read am first",["Three pages. You read all of them. Time is strange here.|Three page. You read all. Time strange for here.","The nurse waits kindly. Kindness is hard right now.|Nurse dey wait nicely. Kindness hard now."],"read the form before signing",1));
+CH[3].x=EV("toast","Your wife","Did the money enter?|Money don enter?",OP("Almost, relax|Almost, relax",["“Almost.” She sends a long voice note anyway.|“Almost.” She send long voice note anyway.","She replies with a heart. Pressure shared.|She reply with heart. Pressure don share."],"told your wife the money was almost in",1),OP("I’ll call you soon|I go call you soon",["“Soon.” She will wait. She always does.|“Soon.” She go wait. She always dey wait.","You hear the kettle in her next message. Home sounds good.|You hear kettle for her next message. Home sweet."],"promised your wife a call",1));
+CH[3].y=EV("sheet","A trader at your stall|Trader for your shop","“Oga, give me discount on the last carton.”|“Oga, give me discount for the last carton.”",OP("Sell at a discount|Sell for discount",["You sell it. Not great margin. Great nerves.|You sell am. Margin no good. Nerves good.","He pays cash and leaves smiling. Someone won today.|He pay cash and go smiling. Somebody win today."],"sold the last carton at a discount",1),OP("Hold your price|Hold your price",["He walks off. You pretend you meant it.|He waka go. You pretend say you mean am.","Your price, your rules. The truck waits.|Your price, your rules. Truck dey wait."],"held your price on the last carton",0));
+CH[4].x=EV("toast","Class rep","Portal closes at midnight, please pay early.|Portal go close midnight, abeg pay early.",OP("Sorting it now|I dey sort am",["“Sorting it.” Famous last words.|“I dey sort am.” Last words.","The class rep sends a clock emoji. Slightly rude.|Class rep send clock emoji. E rude small."],"told the class rep you were sorting it",1),OP("Thanks, noted|Thanks, noted",["Polite. Calm. Slightly lying.|Polite. Calm. Small lie.","“Please don’t wait for the last minute.” Too late.|“Abeg no wait last minute.” Late don late."],"thanked the class rep and carried on",0));
+CH[4].y=EV("toast","Roommate","Can I borrow your charger please?|Abeg, make I borrow your charger?",OP("Lend it|Lend am",["She smiles. Your phone is at 9%. Bold move.|She smile. Your phone dey 9%. Bold move.","Charger gone. Hope you do not need it.|Charger don go. Hope you no need am."],"lent your charger",0),OP("Say you need it|Talk say you need am",["“I’m using it.” True. Barely.|“I dey use am.” E true. Barely.","She sighs and finds another one. Crisis averted.|She sigh and find another one. Wahala no dey."],"kept your charger",1));
+function fmt(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function diff(a,p){var x;do{x=a[Math.floor(Math.random()*a.length)]}while(x===p&&a.length>1);return x}
+function r2(n){return Math.round(n*100)/100}
+var ST={
+Chidi:"Chidi has until 6 pm. The bursar locks the portal on anyone with an unpaid balance, and his is the last name on the list. The USDT his uncle sent is confirmed. Now he only has to survive the wait.|Chidi get until 6 pm. Bursar go lock portal for anybody wey never pay, and Chidi name na the last for the list. The USDT wey im uncle send don confirm. Now e just need survive the wait.",
+Abigail:"Abigail worked three weeks of night shifts for a client abroad. Her landlord wants the rent by 9 am, no extensions, and the client paid in USDT. It is confirmed. She needs the naira to move before her courage runs out.|Abigail work night shift for three weeks for client abroad. Landlord want rent by 9 am, no extension, and client pay for USDT. E don confirm. She need naira to move before her courage finish.",
+Precious:"Precious has not slept in two days. Her mother is in a hospital bed, and the cashier will not release the discharge paper until the bill is cleared. The USDT her brother sent from abroad is confirmed. Now the wait feels like a corridor.|Precious never sleep for two days. Her mother dey hospital bed, and cashier no go release discharge paper until bill clear. The USDT wey her brother send from abroad don confirm. Now the wait feel like corridor.",
+Daniel:"Daniel’s truck is loaded and idling. The supplier has made it plain: no payment, no goods, no second chances. The USDT from his overseas buyer is confirmed. His whole week rides on the next few seconds.|Daniel truck don load and dey wait. Supplier don talk am clear: no payment, no goods, no second chance. The USDT from im overseas buyer don confirm. Im whole week dey ride on the next seconds.",
+Mary:"Mary has one shot at this exam, and registration closes at midnight. Her cousin abroad just sent USDT to cover the fee, and it is confirmed. The portal is open. Her patience is not.|Mary get one shot for this exam, and registration go close midnight. Her cousin abroad just send USDT for the fee, and e don confirm. Portal dey open. Her patience no dey."};
+var REF=["Still sending.|Still dey send.","Refreshing does not speed up anything.|Refresh no go make am fast.","Same screen. Your thumb knows it.|Same screen. Your thumb sabi.","Still sending. Breathe.|Still dey send. Breathe.","Nothing changed. You checked anyway.|Nothing change. You check still."];
+var C=2*Math.PI*88,ring=$("ring"),num=$("num"),res=$("res"),pop=$("pop"),logo=new Image();logo.src=LOGO;
+ring.style.strokeDasharray=C;
+var T,ch,S,si,ev,st,ans,R,refs,done,raf,last,ac,rt,tt,snd=true,run=false,H=[],t0,cur;
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function show(id){["intro","tap","play","lock","land","rw","ft","end"].forEach(function(x){$(x).classList.toggle("on",x===id)});window.scrollTo(0,0)}
+function pick1(k){if(!k||!ch)ch=diff(CH,ch);$("i1").textContent=t(ST[ch.n]);$("i2").textContent=t("Within 60 seconds, the naira should land in "+GN[ch.n]+" Nigerian bank account. You decide how "+ch.n+" spends the wait. Life will interrupt.|Within 60 seconds, the naira go land for "+GN[ch.n]+" Nigerian bank account. You go decide how "+ch.n+" go spend the wait. Wahala go enter.")}
+function tone(f,d,v,ty,w){if(!ac||!snd)return;try{var o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+(w||0);o.type=ty||"sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.05)}catch(e){}}
+function vib(p){try{if(snd&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function say(s){clearInterval(tt);var i=0;res.textContent="";tt=setInterval(function(){res.textContent=s.slice(0,++i);if(i>=s.length)clearInterval(tt)},22)}
+function shut(){clearInterval(rt);document.body.classList.remove("cut");pop.classList.add("out");setTimeout(function(){if(pop.classList.contains("out")){pop.innerHTML="";pop.className="pop"}},260)}
+function open(e){
+  clearInterval(rt);cur=e;pop.className="pop "+e.k;ans=false;st=(performance.now()-t0)/1000;
+  var w=e.w==="__P__"?ch.p:e.w,b=e.b==="__M__"?ch.m:e.b;
+  pop.innerHTML='<div class="card">'+(e.k==="call"?'<div class="av">M</div>':'')+'<div class="who"></div><div class="body"></div><div class="opts"></div><div class="win"><i></i></div></div>';
+  pop.querySelector(".who").textContent=t(w);pop.querySelector(".body").textContent=t(b);
+  var box=pop.querySelector(".opts");
+  e.o.forEach(function(o,i){var x=document.createElement("button");x.type="button";x.textContent=t(o[0]);x.onclick=function(){pick(i)};box.appendChild(x)});
+  var q=pop.querySelector(".win i");q.style.transition="none";q.style.width="100%";void q.offsetWidth;q.style.transition="width "+CFG.win+"s linear";q.style.width="0%";
+  if(e.k==="call"){var r=function(){tone(480,.35,.12);tone(620,.35,.12,"sine",.4);vib([400,200,400])};r();rt=setInterval(r,1600)}
+  else if(e.k==="cut"){document.body.classList.add("cut");tone(70,1.2,.12,"sawtooth")}
+  else{tone(1046,.25,.1,"triangle");vib(40)}
+}
+function pick(i){if(ans)return;ans=true;
+  if(i===null){R.push({s:Math.floor((performance.now()-t0)/1000),f:"froze when "+t(cur.w==="__P__"?ch.p:cur.w).split("|")[0].toLowerCase()+" came up",c:0});say(t("You froze. Life moved on without you.|You freeze. Life move on without you."))}
+  else{var o=cur.o[i];R.push({s:Math.floor((performance.now()-t0)/1000),f:o[2],c:o[3]});say(t(rnd(o[1])))}
+  shut()}
+function frame(now){
+  if(!run)return;var e=(now-t0)/1000,s=Math.floor(e)+1;
+  if(s!==last){last=s;num.textContent=s;tone(900-e*7,.05,.03,"triangle")}
+  ring.style.strokeDashoffset=C*(1-e/60);
+  document.documentElement.style.setProperty("--beat",(.45+1.25*e/60).toFixed(2)+"s");
+  if(cur&&!ans&&e-st>CFG.win)pick(null);
+  if(si<S.length&&e>=S[si].t){var n=S[si++].e;if(!ans)pick(null);setTimeout(function(){if(run)open(n)},280)}
+  if(e>=T){finish();return}
+  raf=requestAnimationFrame(frame);
+}
+function finish(){
+  if(done)return;done=true;run=false;
+  var busy=(cur&&!ans)?cur:null;if(busy){ans=true}
+  pop.innerHTML="";pop.className="pop";document.body.classList.remove("cut");clearInterval(rt);
+  H.push(T);ch.busy=busy?t(busy.w==="__P__"?ch.p:busy.w).split("|")[0]:"";
+  
+  $("ll").textContent=t("Landed in "+T+" seconds. It said within 60.|E land for "+T+" seconds. E talk say within 60.");
+  var d=new Date();$("lt").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("ld").textContent=d.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});$("lkt").textContent="+₦"+fmt(ch.W)+" received";show("lock");tone(784,.5,.14);tone(1175,.7,.14,"sine",.12);tone(1568,1.1,.12,"sine",.26);vib([90,70,200]);
+}
+function build(){
+  var c=R.filter(function(r){return r.c}).length,k=R.length?c/R.length:.5,ti,s;
+  if(k>=.7){ti=rnd(["The Steady One","The Calm Head","The Cool Operator"]);s="You barely flinched."}else if(k>=.4){ti=rnd(["The Mostly-Fine One","The Almost Zen","The Quiet Worrier"]);s="A little worry, a lot of grace."}else{ti=rnd(["The Pacer","The Refresher","The Overthinker"]);s="You checked everything twice. Twice."}
+  if(T===20){ti="Lightning";s="Twenty seconds. As fast as it gets here."}if(refs>2)s+=" You refreshed "+refs+" times.";
+  $("et").textContent=ti;$("es").textContent=s;$("mm").style.width=Math.round(k*100)+"%";
+  $("busy").textContent=ch.busy?"The naira landed while you were dealing with "+ch.busy+". You were busy. It did not need you.":"The naira landed while you were waiting. It did not need you to watch.";
+  $("el").innerHTML="";R.forEach(function(r){var li=document.createElement("li");li.textContent="You "+r.f+".";$("el").appendChild(li)});
+  var p=H.length>1?H[H.length-2]:null,cmp=p===null?"":T<p?" Faster than last time ("+p+"s).":T>p?" Slower than last time ("+p+"s).":" Same as last time.";
+  $("pu").textContent=(T===20?"Rare ending unlocked: Lightning. ":"")+"It said within 60 seconds. This time: "+T+"."+cmp+" Your landings: "+H.join("s, ")+"s. Fastest: "+Math.min.apply(null,H)+"s.";
+  $("cr").textContent="An independent creator entry for the Monica Creator Challenge, not an official Monica product. "+CFG.tag+" · by "+CFG.creator;
+  mk(ti);card(ti)}
+var M={};
+var lv=-1,lh=-1;
+function mk(ti){var a="₦"+fmt(ch.W),n=ch.n,V=[{l1:n+"’s "+a+" landed in "+T+"s",l2:"It said within 60.",tx:"I waited on naira as "+n+". I was “"+ti+"”. "+a+" landed in "+T+"s."},{l1:"I thought it would take forever.",l2:"It took "+T+" seconds.",tx:"I braced for a long wait. The naira took "+T+" seconds. I was “"+ti+"”."},{l1:a+" moved to the bank",l2:"in "+T+" seconds. I was busy panicking.",tx:a+" hit the bank in "+T+" seconds while I panicked as "+n+". “"+ti+"”."},{l1:n+" panicked for "+T+" seconds.",l2:"The naira did not need the help.",tx:"I was “"+ti+"” for "+T+" seconds. The naira did not need my help."},{l1:"Crypto in. Naira out.",l2:"Bank alert in "+T+" seconds.",tx:"Crypto in, naira out, "+T+" seconds. I was “"+ti+"” as "+n+"."},{l1:"Plot twist:",l2:a+" arrived in "+T+"s. I panicked for nothing.",tx:"Plot twist: "+a+" arrived in "+T+"s and I panicked for nothing. “"+ti+"”."},{l1:"Bank alert in "+T+" seconds.",l2:n+" can finally breathe.",tx:n+" finally breathed after "+T+" seconds. I was “"+ti+"”."},{l1:"Did you blink?",l2:a+" landed in "+T+"s.",tx:"Did I blink? "+a+" landed in "+T+"s. I was “"+ti+"”."}],H2=["60-SECOND WAIT","NAIRA WATCH","WHO BLINKED FIRST?","THE LONGEST SHORT WAIT","PANIC OR PEACE?"],vi,hi;do{vi=Math.floor(Math.random()*V.length)}while(vi===lv);lv=vi;do{hi=Math.floor(Math.random()*H2.length)}while(hi===lh);lh=hi;M=V[vi];M.h=T===20?"RARE: LIGHTNING":H2[hi]}
+function card(ti){
+  var c=document.createElement("canvas");c.width=1080;c.height=1350;var x=c.getContext("2d");
+  x.fillStyle="#43983d";x.fillRect(0,0,1080,1350);
+  function draw(){
+    if(logo.complete&&logo.naturalWidth){x.save();x.globalAlpha=.2;var w=1000,h=w*logo.naturalHeight/logo.naturalWidth;x.drawImage(logo,40,(1350-h)/2,w,h);x.restore()}
+    x.fillStyle="#fff";x.textAlign="center";
+    x.font="700 40px system-ui,sans-serif";x.fillText(M.h,540,150);
+    x.font="400 96px Georgia,serif";x.fillText(ti,540,520);
+    x.font="400 44px Georgia,serif";x.fillText(M.l1,540,640);x.fillText(M.l2,540,710);
+    x.fillStyle="#b4e44a";x.font="700 46px system-ui,sans-serif";x.fillText(CFG.tag,540,1130);
+    x.fillStyle="#fff";x.font="400 36px system-ui,sans-serif";x.fillText(CFG.name,540,1190);x.font="400 32px system-ui,sans-serif";x.fillText(CFG.creator+" · fictional story",540,1240);
+    $("cimg").src=c.toDataURL("image/png");cardCanvas=c}
+  draw();if(!logo.complete)logo.onload=draw}
+var cardCanvas;
+function calc(){var W=Math.random()<.2?1000000+Math.random()*350000:ch.lo+Math.random()*(ch.hi-ch.lo);W=r2(W);if(W%1000<1)W+=7.35;
+  var B=r2(Math.random()<.5?10000+Math.random()*999:100000+Math.random()*100000),rt2=r2(1355+Math.random()*15),D=r2((W+B)/rt2),EQ=r2(D*rt2);B=r2(EQ-W);ch.W=W;
+  var ap=rnd(["AM","PM"]),tm="Yesterday, "+(1+Math.floor(Math.random()*12))+":"+("0"+Math.floor(Math.random()*60)).slice(-2)+" "+ap;
+  $("lamt").textContent="+₦"+fmt(W);$("w1").textContent="−₦"+fmt(W);$("bal").textContent=fmt(B);$("d1").textContent=fmt(D)+" USDT deposit";$("d2").textContent="+₦"+fmt(EQ);$("d3").textContent=tm;$("rt").textContent="Illustrative rate: about ₦"+fmt(rt2)+" per USDT (early Dec 2026). Fictional amounts.";
+  $("tbal").textContent=fmt(EQ);$("td1").textContent=fmt(D)+" USDT deposit";$("td2").textContent="+₦"+fmt(EQ);$("td3").textContent=tm;$("tw").textContent="₦"+fmt(W);
+  $("tp").textContent=t(ch.n+"’s USDT is in. Time to move it to the bank. Tap withdraw, then wait.|"+ch.n+" USDT don enter. Time to move am go bank. Tap withdraw, then wait.");}
+function tap(){try{var A=window.AudioContext||window.webkitAudioContext;if(A&&!ac)ac=new A();if(ac&&ac.resume)ac.resume()}catch(e){}calc();show("tap")}
+var FT={Chidi:["Fees paid? Good boy. Now go and eat something.|Fees don pay? Good boy. Now go chop something.","Your mother says thank God. I say well done. Come home Sunday.|Your mama talk thank God. I talk well done. Come house Sunday."],
+Abigail:["Rent sorted?? Tonight we celebrate. I’m buying.|Rent don sort?? Tonight we dey celebrate. I dey buy.","Girl, you did it. Landlord can chill now. Go and sleep!|Girl, you do am. Landlord fit rest now. Go sleep!"],
+Precious:["Bill cleared. Your mother can go home in the morning. Get some sleep.|Bill don clear. Your mama fit go house for morning. Go sleep small.","She is awake and asking for you. Take your time, she is stable.|She don wake dey ask for you. Take time, she dey stable."],
+Daniel:["Oga, I heard your supplier delivered. Keep my carton, I’m coming.|Oga, I hear say your supplier don deliver. Keep my carton, I dey come.","Is the new stock in? I will pass by this evening.|New stock don land? I go pass this evening."],
+Mary:["The portal just took mine. Yours too? See you at the exam hall!|Portal don take mine. Yours too? See you for exam hall!","Registered! Now we only have to pass. Pray with me.|Registered! Now we only need pass. Pray with me."]};
+var rwi;
+function openLand(){show("land");var l=$("ll"),b=$("see");l.classList.remove("show");b.classList.remove("show");b.style.pointerEvents="none";setTimeout(function(){l.classList.add("show")},1800);setTimeout(function(){b.classList.add("show");b.style.pointerEvents="auto"},3200)}
+function rewind(){show("rw");var L=$("rwl");L.innerHTML="";$("rwc").textContent=T;$("rwn").hidden=true;$("rwb").hidden=true;
+  var rows=R.slice().sort(function(a,b){return b.s-a.s}),i=0,t00=performance.now(),D=3400;clearInterval(rwi);
+  rwi=setInterval(function(){var p=Math.min(1,(performance.now()-t00)/D),v=Math.round(T*(1-p));$("rwc").textContent=v;
+    while(i<rows.length&&rows[i].s>=v){var li=document.createElement("li");li.textContent=rows[i].s+"s · You "+rows[i].f+".";L.appendChild(li);i++}
+    if(p>=1){clearInterval(rwi);$("rwn").hidden=false;$("rwb").hidden=false}},40)}
+function ft(){show("ft");$("fts").textContent=ch.c.w;$("ftm").textContent=t(rnd(FT[ch.n]));$("ftt").textContent="now";tone(1046,.25,.1,"triangle");vib(40)}
+
+function start(){
+  try{var A=window.AudioContext||window.webkitAudioContext;if(A&&!ac)ac=new A();if(ac&&ac.resume)ac.resume()}catch(e){}
+  cancelAnimationFrame(raf);T=diff(CFG.times,T);var P=shuf(POOL);P.splice(Math.floor(Math.random()*2),0,ch.c);P.splice(Math.floor(Math.random()*3),0,ch.x);P.splice(Math.floor(Math.random()*4),0,ch.y);S=[];for(var i=0,q=2;q<=T-4&&i<P.length;i++,q+=7)S.push({t:q,e:P[i]});
+  si=0;cur=null;R=[];ans=true;refs=0;done=false;last=0;num.textContent=1;res.textContent=t("Your thumb hovers over the app.|Your thumb dey hover for the app.");
+  show("play");run=true;t0=performance.now();raf=requestAnimationFrame(frame)}
+function lang(){L=!L;for(var i=0,b=all(".pg");i<b.length;i++)b[i].textContent="Pidgin: "+(L?"on":"off");if(ch)pick1(true)}
+function sound(){snd=!snd;for(var i=0,b=all(".sn");i<b.length;i++)b[i].textContent=snd?"Sound on":"Sound off"}
+for(var i=0,b=all(".pg");i<b.length;i++)b[i].onclick=lang;for(i=0,b=all(".sn");i<b.length;i++)b[i].onclick=sound;
+$("go").onclick=tap;$("wd").onclick=start;
+$("pill").onclick=function(){if(!run)return;refs++;say(t(REF[(refs-1)%REF.length]));vib(12)};
+$("lk").onclick=openLand;$("see").onclick=rewind;$("rwb").onclick=ft;$("ftb").onclick=function(){build();show("end")};
+$("again").onclick=function(){pick1();show("intro")};
+$("sh").onclick=function(){
+  var tx=M.tx+" "+CFG.tag,u=location.href.split("#")[0];
+  function fallback(){if(navigator.share){navigator.share({title:CFG.name,text:tx,url:u}).catch(function(){})}else{try{navigator.clipboard.writeText(tx+" "+u).then(function(){$("sh").textContent="Copied. Long-press the card to save it."})}catch(e){window.prompt("Copy this:",tx+" "+u)}}}
+  try{cardCanvas.toBlob(function(bl){var f=new File([bl],"sixty.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:tx}).catch(function(){})}else fallback()})}catch(e){fallback()}
+};
+document.addEventListener("keydown",function(e){if(run&&cur&&!ans&&(e.key==="1"||e.key==="2"))pick(+e.key-1)});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&run){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}});
+pick1();
+})();
+</script>
+</body>
+</html>
